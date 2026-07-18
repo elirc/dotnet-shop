@@ -1,0 +1,48 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetShopifyLite.Api", "src\NetShopifyLite.Api\NetShopifyLite.Api.csproj", "{D5C31373-13E5-4B69-A3EA-6170B4AA04E1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetShopifyLite.Application", "src\NetShopifyLite.Application\NetShopifyLite.Application.csproj", "{FB30B574-19A5-4099-A9D3-E30E99F27FC6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetShopifyLite.Domain", "src\NetShopifyLite.Domain\NetShopifyLite.Domain.csproj", "{496C1A91-C85D-45A6-A935-9987055B8FB5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetShopifyLite.Infrastructure", "src\NetShopifyLite.Infrastructure\NetShopifyLite.Infrastructure.csproj", "{DE81E460-9B79-4509-9C28-0FA2895D8161}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetShopifyLite.UnitTests", "tests\NetShopifyLite.UnitTests\NetShopifyLite.UnitTests.csproj", "{29971EEE-0919-491C-9B04-C2169FD19C79}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetShopifyLite.IntegrationTests", "tests\NetShopifyLite.IntegrationTests\NetShopifyLite.IntegrationTests.csproj", "{A67764F7-2555-4DFD-AED4-32B971659203}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D5C31373-13E5-4B69-A3EA-6170B4AA04E1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D5C31373-13E5-4B69-A3EA-6170B4AA04E1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D5C31373-13E5-4B69-A3EA-6170B4AA04E1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D5C31373-13E5-4B69-A3EA-6170B4AA04E1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FB30B574-19A5-4099-A9D3-E30E99F27FC6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FB30B574-19A5-4099-A9D3-E30E99F27FC6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FB30B574-19A5-4099-A9D3-E30E99F27FC6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FB30B574-19A5-4099-A9D3-E30E99F27FC6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{496C1A91-C85D-45A6-A935-9987055B8FB5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{496C1A91-C85D-45A6-A935-9987055B8FB5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{496C1A91-C85D-45A6-A935-9987055B8FB5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{496C1A91-C85D-45A6-A935-9987055B8FB5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DE81E460-9B79-4509-9C28-0FA2895D8161}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE81E460-9B79-4509-9C28-0FA2895D8161}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE81E460-9B79-4509-9C28-0FA2895D8161}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE81E460-9B79-4509-9C28-0FA2895D8161}.Release|Any CPU.Build.0 = Release|Any CPU
+		{29971EEE-0919-491C-9B04-C2169FD19C79}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{29971EEE-0919-491C-9B04-C2169FD19C79}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{29971EEE-0919-491C-9B04-C2169FD19C79}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{29971EEE-0919-491C-9B04-C2169FD19C79}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A67764F7-2555-4DFD-AED4-32B971659203}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A67764F7-2555-4DFD-AED4-32B971659203}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A67764F7-2555-4DFD-AED4-32B971659203}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A67764F7-2555-4DFD-AED4-32B971659203}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
