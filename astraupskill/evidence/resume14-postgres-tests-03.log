@@ -1,0 +1,60 @@
+Running: C:\Program Files\PostgreSQL\18\bin\initdb.exe -D C:\Users\Owner\AppData\Local\Temp\netshop-test-n8qkup1s\data -U astra_test -A trust --no-locale --no-sync -E UTF8
+The files belonging to this database system will be owned by user "Owner".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+creating directory C:/Users/Owner/AppData/Local/Temp/netshop-test-n8qkup1s/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... windows
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... America/Los_Angeles
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+
+Sync to disk skipped.
+The data directory might become corrupt if the operating system crashes.
+
+Success. You can now start the database server using:
+
+    ^"C^:^\Program^ Files^\PostgreSQL^\18^\bin^\pg^_ctl^" -D ^"C^:^\Users^\Owner^\AppData^\Local^\Temp^\netshop^-test^-n8qkup1s^\data^" -l logfile start
+
+
+Running: C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe -D C:\Users\Owner\AppData\Local\Temp\netshop-test-n8qkup1s\data -l C:\Users\Owner\Desktop\AstraOrganized2\astra-remaining-improvements\checks\34d60d325094\resume14-pg03\postgres.log -o -p 60343 -h 127.0.0.1 -w start
+waiting for server to start..... done
+server started
+
+Running: C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/toolchains/dotnet8/dotnet.exe test NetShopifyLite.sln --no-restore -m:1 -nodeReuse:false -p:UseSharedCompilation=false --logger trx --results-directory C:\Users\Owner\Desktop\AstraOrganized2\astra-remaining-improvements\checks\34d60d325094\resume14-pg03
+  NetShopifyLite.Domain -> C:\Users\Owner\Desktop\AstraOrganized2\astra-remaining-improvements\stage\34d60d325094\src\NetShopifyLite.Domain\bin\Debug\net8.0\NetShopifyLite.Domain.dll
+  NetShopifyLite.UnitTests -> C:\Users\Owner\Desktop\AstraOrganized2\astra-remaining-improvements\stage\34d60d325094\tests\NetShopifyLite.UnitTests\bin\Debug\net8.0\NetShopifyLite.UnitTests.dll
+Test run for C:\Users\Owner\Desktop\AstraOrganized2\astra-remaining-improvements\stage\34d60d325094\tests\NetShopifyLite.UnitTests\bin\Debug\net8.0\NetShopifyLite.UnitTests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\Owner\Desktop\AstraOrganized2\astra-remaining-improvements\checks\34d60d325094\resume14-pg03\Owner_DESKTOP-T0PFEUT_2026-09-19_10_43_22.trx
+
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 96 ms - NetShopifyLite.UnitTests.dll (net8.0)
+  NetShopifyLite.Application -> C:\Users\Owner\Desktop\AstraOrganized2\astra-remaining-improvements\stage\34d60d325094\src\NetShopifyLite.Application\bin\Debug\net8.0\NetShopifyLite.Application.dll
+  NetShopifyLite.Infrastructure -> C:\Users\Owner\Desktop\AstraOrganized2\astra-remaining-improvements\stage\34d60d325094\src\NetShopifyLite.Infrastructure\bin\Debug\net8.0\NetShopifyLite.Infrastructure.dll
+  NetShopifyLite.Api -> C:\Users\Owner\Desktop\AstraOrganized2\astra-remaining-improvements\stage\34d60d325094\src\NetShopifyLite.Api\bin\Debug\net8.0\NetShopifyLite.Api.dll
+  NetShopifyLite.IntegrationTests -> C:\Users\Owner\Desktop\AstraOrganized2\astra-remaining-improvements\stage\34d60d325094\tests\NetShopifyLite.IntegrationTests\bin\Debug\net8.0\NetShopifyLite.IntegrationTests.dll
+Test run for C:\Users\Owner\Desktop\AstraOrganized2\astra-remaining-improvements\stage\34d60d325094\tests\NetShopifyLite.IntegrationTests\bin\Debug\net8.0\NetShopifyLite.IntegrationTests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\Owner\Desktop\AstraOrganized2\astra-remaining-improvements\checks\34d60d325094\resume14-pg03\Owner_DESKTOP-T0PFEUT_2026-09-19_10_45_13.trx
+
+Passed!  - Failed:     0, Passed:    12, Skipped:     0, Total:    12, Duration: 24 s - NetShopifyLite.IntegrationTests.dll (net8.0)
+
+Running: C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe -D C:\Users\Owner\AppData\Local\Temp\netshop-test-n8qkup1s\data -m fast -w stop
+waiting for server to shut down.... done
+server stopped
+
+Owned PostgreSQL cluster stopped.
