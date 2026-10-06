@@ -1,9 +1,15 @@
 # Verification Log
 
+> **Status note (2026-10-06), static re-check against `main` @ `3ae906a`.** The log below is the original 2026-06-10 record. It is kept as written, apart from one machine-specific path that was removed. Several of its facts have changed since then:
+> - The tree is now committed. `main` is the single commit `3ae906a`, so the "no commits / untracked" results below are historical. The remote also has a `gemini-copy` branch with different handler, domain and test code. These docs do not describe it.
+> - Test inventory, counted from source: 5 `[Fact]`s, 0 `[Theory]`. Unit: `InventoryTests` (2) and `OrderStateMachineTests` (2). The unit project references only `NetShopifyLite.Domain`. Integration: `HealthCheckTests` (1, Testcontainers Postgres).
+> - There is no EF `Migrations/` folder, but `SeedData.SeedAsync` calls `MigrateAsync` and then queries tables. That runs in Development and therefore in `WebApplicationFactory`, whose default environment is Development. The health-check integration test may fail at startup for that reason. This is unverified because no `dotnet` command was run in this pass.
+> - Link/anchor audit re-run with a Python script: every relative link resolves, every `#Lx-Ly` range is in bounds, and every anchor's first line matches the symbol it names. No backend or frontend commands were run.
+
 ## Snapshot
 
-- Pinned SHA: unavailable. `git rev-parse HEAD` failed because the current branch has no commits.
-- Snapshot label: uncommitted working tree under `C:\Users\Owner\Desktop\netshop`.
+- Pinned SHA: unavailable at the time. `git rev-parse HEAD` failed because the current branch had no commits. It is now `3ae906a`.
+- Snapshot label: uncommitted local working tree (pre-commit).
 - Provenance verdict: AI-generated / synthetic.
 - Documentation generated against local working tree on 2026-06-10.
 
@@ -173,7 +179,7 @@ Sample checked:
 
 ## Unfilled Stub Files
 
-The complete tree exists, but these files retain skeleton TODO content because the single-pass budget prioritized verified anchors over breadth:
+The complete tree exists, but these files still contain only skeleton TODO content. The original pass prioritized verified anchors over breadth. `05-quality-engineering/01-testing-strategy.md` was filled on 2026-10-06 and removed from this list.
 
 - `docs/upskill/01-codebase-cartography/README.md`
 - `docs/upskill/02-stack-and-language-mastery/README.md`
@@ -191,7 +197,6 @@ The complete tree exists, but these files retain skeleton TODO content because t
 - `docs/upskill/04-code-reading-gym/03-fake-code-contrasts.md`
 - `docs/upskill/04-code-reading-gym/04-review-katas.md`
 - `docs/upskill/05-quality-engineering/README.md`
-- `docs/upskill/05-quality-engineering/01-testing-strategy.md`
 - `docs/upskill/05-quality-engineering/02-writing-tests-here.md`
 - `docs/upskill/05-quality-engineering/04-performance-thinking.md`
 - `docs/upskill/05-quality-engineering/05-security-checklist.md`

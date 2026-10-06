@@ -14,7 +14,7 @@ Use these as mid-level interview drills. Each answer should cite real code, then
 
 | Question | Junior answer | Mid-level adds | Senior includes |
 | --- | --- | --- | --- |
-| Explain the request pipeline. | Program configures services and maps controllers. | [Program](../../../src/NetShopifyLite.Api/Program.cs#L55-L108) orders exception handling, logging, rate limiting, auth, authorization, health, controllers. | Ordering affects security and observability; correlation ids should exist before work that logs. |
+| Explain the request pipeline. | Program configures services and maps controllers. | [Program](../../../src/NetShopifyLite.Api/Program.cs#L55-L108) orders exception handling, logging, rate limiting, auth, authorization, health, controllers. | Ordering affects security and observability. Concrete case: `UseSerilogRequestLogging()` (line 81) is registered *outside* the correlation-id middleware (lines 82-92). The request-completed event is written after `next()` returns, when the `LogContext` property has already been disposed, so that summary line likely lacks `CorrelationId`. Moving the correlation middleware first fixes it. |
 | How does EF know product SKU is unique? | It has an index. | [ConfigureCatalog](../../../src/NetShopifyLite.Infrastructure/Persistence/AppDbContext.cs#L68-L91) maps SKU unique index. | Domain checks duplicate SKU only within a product in [Product.AddVariant](../../../src/NetShopifyLite.Domain/Catalog/CatalogModels.cs#L37-L48); global guarantee is DB-level. |
 | Why use React Query? | It fetches data. | [OrdersAdmin](../../../frontend/src/App.tsx#L224-L262) uses query/mutation/invalidation. | Query keys are cache contracts; refunds may require invalidating dashboard too. |
 
@@ -35,7 +35,8 @@ Use these as mid-level interview drills. Each answer should cite real code, then
 
 ## Behavioral Prompts
 
-- Tell me about a time you reduced risk before implementing a feature. Use the checkout transaction risk as your example.
+- Tell me about a time you reduced risk before implementing a feature. Use the checkout payment-before-save risk as your example.
+- Tell me about a bug you found by reading rather than running. Use `CommitReserved`, a tested domain method with zero callers.
 - Review this refund feature. What is blocking, important, and optional?
 - You disagree with a maintainer who wants repositories everywhere. How do you argue from evidence?
 

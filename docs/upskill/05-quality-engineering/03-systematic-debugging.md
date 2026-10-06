@@ -83,11 +83,11 @@ Use this loop: reproduce -> narrow layer -> hypothesize -> test cheaply -> fix r
 
 **Senior lesson:** Background jobs need a "run once" seam for reliable tests.
 
-## Scenario: Admin Gets 403 On Product Creation
+## Scenario: Admin Gets 401 or 403 On Product Creation
 
-**Reproduction:** POST `/api/v1/products` without bearer token or with wrong role.
+**Reproduction:** POST `/api/v1/products` without a bearer token, or with a valid token whose role is not `Admin`.
 
-**First question:** Is authn missing or authz failing?
+**First question:** Is authn missing or authz failing? The status code tells you. With JWT bearer as the default scheme, a missing, expired or invalid token is challenged with **401**. A valid token that fails the `AdminOnly` role policy is forbidden with **403**. Note that the access token lives only 30 minutes and the frontend never calls `/auth/refresh`, so a "stale token" shows up as 401.
 
 **Narrowing path:**
 
@@ -98,6 +98,6 @@ Use this loop: reproduce -> narrow layer -> hypothesize -> test cheaply -> fix r
 
 **Useful probes:** decode token, inspect `Authorization` header, check policy logs.
 
-**Likely root causes:** not logged in, stale token, missing role claim, token storage not set.
+**Likely root causes:** 401 means not logged in, an expired token (30-minute lifetime in [JwtTokenService.CreateTokenPair](../../../src/NetShopifyLite.Infrastructure/Security/JwtTokenService.cs#L18-L26)) or token storage not set. 403 means the role claim is missing or not `Admin`.
 
 **Regression test to add:** API integration tests for unauthenticated, non-admin, and admin product creation.

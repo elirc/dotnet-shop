@@ -20,9 +20,9 @@ This is a simulated OSS workflow because the repo is synthetic. Write a short is
 
 **Read first:** [ValidationBehavior.Handle](../../../src/NetShopifyLite.Application/Common/ValidationBehavior.cs#L10-L30) to understand how validators run.
 
-**Files likely touched:** `src/NetShopifyLite.Application/Orders/Checkout.cs`; test project.
+**Files likely touched:** `src/NetShopifyLite.Application/Orders/Checkout.cs`; `tests/NetShopifyLite.UnitTests/NetShopifyLite.UnitTests.csproj` (it references only Domain today, so add an Application `ProjectReference`); a new validator test file.
 
-**Implementation plan:** Add `When(x => x.DiscountCode is not null, ...)`, test it, run `dotnet test` when SDK exists.
+**Implementation plan:** Add `RuleFor(x => x.DiscountCode).MaximumLength(64)`. FluentValidation length rules already pass `null`, so no `When` is needed, but write the `null` test to prove it. Then run `dotnet test tests/NetShopifyLite.UnitTests`.
 
 **What could go wrong:** Treating optional code as required.
 
@@ -121,3 +121,23 @@ This is a simulated OSS workflow because the repo is synthetic. Write a short is
 
 - [ ] Results order by `Available` ascending.
 - [ ] Test or documented query expectation added.
+
+## Ticket 7: Commit Reserved Stock On Successful Payment
+
+**Difficulty:** Medium  
+**Time:** 1-2 hours  
+**Skills:** Domain lifecycle, reading for dead code
+
+**Story:** As an operator, I want `OnHand` to drop when an order is paid, so the dashboard's low-stock list and refund restocks reflect reality.
+
+**Why it's a good contribution:** `InventoryLevel.CommitReserved` exists and is unit-tested in [InventoryTests](../../../tests/NetShopifyLite.UnitTests/InventoryTests.cs#L9-L25). But nothing in `src/` calls it. [CheckoutHandler.Handle](../../../src/NetShopifyLite.Application/Orders/Checkout.cs#L59-L74) reserves stock, and on success only marks the order paid.
+
+**Acceptance criteria:**
+
+- [ ] On `payment.Succeeded`, each line's inventory has `CommitReserved(line.Quantity)` applied before the save.
+- [ ] Failure path unchanged: it still calls `ReleaseReserved`.
+- [ ] A test proves that after a successful checkout of 2 tees from 20, `OnHand == 18`, `Reserved == 0` and `Available == 18`.
+
+**Check:** `grep -rn "CommitReserved" src` shows exactly one call site, in `Checkout.cs`, plus the definition.
+
+**Review questions:** Should stock be committed at payment or at fulfillment ([Order.AddFulfillment](../../../src/NetShopifyLite.Domain/Sales/OrderModels.cs#L109-L126))? The fulfillment endpoint does not exist yet. Does your choice change what refund restock should do?

@@ -15,7 +15,7 @@ Verification notes: each claim below is anchored to files opened during document
 | 3 | Controller | [OrdersController.Checkout](../../../src/NetShopifyLite.Api/Controllers/OrdersController.cs#L20-L21) | Sends command to MediatR. | `CheckoutCommand` | Endpoint is public; no rate or abuse-specific policy beyond global limiter. |
 | 4 | Validation | [CheckoutValidator](../../../src/NetShopifyLite.Application/Orders/Checkout.cs#L14-L23) | Requires cart/customer/email/idempotency key. | command fields | Does not validate discount length or payment scenario. |
 | 5 | Application | [CheckoutHandler.Handle](../../../src/NetShopifyLite.Application/Orders/Checkout.cs#L29-L64) | Checks idempotency, loads cart, prices subtotal, reserves inventory. | cart lines -> money subtotal | Per-line inventory query can become N+1. |
-| 6 | Domain/payment | [CheckoutHandler.Handle](../../../src/NetShopifyLite.Application/Orders/Checkout.cs#L66-L88) | Creates order, calls payment, records idempotency, saves. | `Order` aggregate | No explicit transaction visible around payment plus DB mutation. |
+| 6 | Domain/payment | [CheckoutHandler.Handle](../../../src/NetShopifyLite.Application/Orders/Checkout.cs#L66-L88) | Creates order, calls payment, records idempotency, saves. | `Order` aggregate | A single `SaveChangesAsync` writes inventory, order and idempotency rows in one DB transaction. The payment call happens *before* that save, so a crash or a save failure leaves a charged payment with no order. On success, reserved stock is never committed: `CommitReserved` has no callers. |
 | 7 | Domain | [Order.MarkPaymentSucceeded](../../../src/NetShopifyLite.Domain/Sales/OrderModels.cs#L89-L97) | Moves pending to paid and writes timeline. | order state/timeline | Domain prevents wrong transition but not persistence race by itself. |
 
 **Validation & authorization:** [CheckoutValidator](../../../src/NetShopifyLite.Application/Orders/Checkout.cs#L14-L23); endpoint is public in [OrdersController](../../../src/NetShopifyLite.Api/Controllers/OrdersController.cs#L20-L21).
@@ -24,11 +24,13 @@ Verification notes: each claim below is anchored to files opened during document
 
 **Tests:** No direct checkout integration test found. Existing domain coverage exercises refund and invalid fulfillment in [OrderStateMachineTests](../../../tests/NetShopifyLite.UnitTests/OrderStateMachineTests.cs#L8-L45).
 
-**Juniors miss:** the save at the end does not mean the external payment and stock reservation are automatically atomic.
+**Juniors miss:** the save at the end makes the *database* writes atomic. It cannot roll back the external payment that already happened. Also, the cart is never marked consumed. [Storefront](../../../frontend/src/App.tsx#L83-L95) keeps `cart` in state and sends a fresh `crypto.randomUUID()` idempotency key on every click, so pressing Checkout twice creates two orders from the same cart.
 
-**Seniors notice:** idempotency exists, but there is no explicit transaction/outbox strategy or failure visibility around payment boundaries.
+**Seniors notice:** idempotency is enforced by a lookup plus a unique `(Key, Endpoint)` index ([ConfigureSales](../../../src/NetShopifyLite.Infrastructure/Persistence/AppDbContext.cs#L141-L141)). Every entity also has an `xmin` row version ([OnModelCreating](../../../src/NetShopifyLite.Infrastructure/Persistence/AppDbContext.cs#L34-L38)). Two concurrent requests therefore fail at save with an EF exception rather than double-writing, but that exception falls into the `_ => 500` arm of the [exception handler](../../../src/NetShopifyLite.Api/Program.cs#L60-L66). There is no outbox or reconciliation for the payment boundary.
 
 **Drill:** Draw a trace table with columns `cart line`, `inventory before`, `inventory after reserve`, `payment result`, `order status`.
+
+**Check:** use the seeded cart from [SeedData](../../../src/NetShopifyLite.Infrastructure/Persistence/SeedData.cs#L31-L48): 2 x tee at 24.00 and 1 x mug at 14.00, with `WELCOME10`, whose minimum spend is 20. Your table should end with subtotal 62.00, discount 6.20 and total 55.80. On the success path, tee should go `Available` 20→18 / `Reserved` 0→2 and mug 3→2 / 0→1, with `OnHand` unchanged at 20 and 3. On the failure path, use an idempotency key containing `fail` ([FakePaymentProvider](../../../src/NetShopifyLite.Infrastructure/Payments/FakePaymentProvider.cs#L15-L18)). `Reserved` should return to 0, and status should be `PaymentFailed` / financial `Failed`.
 
 **Self-grade:** Basic: you can list steps. Solid: you can identify the N+1 and transaction questions. Strong: you can propose a test that proves failed payment releases inventory.
 

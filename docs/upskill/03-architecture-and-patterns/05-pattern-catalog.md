@@ -52,13 +52,15 @@
 
 **Why it works:** Validators stay close to command shape and are applied uniformly.
 
-**Failure modes:** Calling `Validate` instead of `ValidateAsync` can miss async validators; validation can drift from frontend zod schemas.
+**Failure modes:** The behavior calls the synchronous `v.Validate(context)`. If someone later adds an async rule (`MustAsync`), FluentValidation 11 throws `AsyncValidatorInvokedSynchronouslyException` at runtime, and that becomes a 500 instead of a 400. Switch to `ValidateAsync` before adding such a rule. Validation can also drift from the frontend zod schemas.
 
 **Use when:** Most use cases are MediatR requests.
 
 **Avoid when:** The app uses minimal APIs with endpoint filters as the dominant pattern.
 
 **Drill:** Add a validator rule for `RefundOrderCommand` that line ids must be non-empty. Then ask: is this validation or domain invariant?
+
+**Check:** your rule goes inside the existing `RuleForEach(x => x.Lines).ChildRules(...)` in [RefundOrderValidator](../../../src/NetShopifyLite.Application/Orders/RefundOrder.cs#L11-L20), next to the `Quantity` rule. An unknown but non-empty line id still reaches `order.Lines.Single(...)` at [RefundOrder.cs:36](../../../src/NetShopifyLite.Application/Orders/RefundOrder.cs#L36-L36) and throws, so a non-empty rule is shape validation only. "Line belongs to this order" needs a database lookup, which means either a DB-backed `MustAsync` rule (see the failure mode above) or a check in the handler or domain.
 
 ## Pattern: Domain State Machine
 

@@ -1,6 +1,8 @@
 # NetShopifyLite Training Lab
 
-This curriculum turns NetShopifyLite into a training lab for a junior engineer growing toward mid-level and senior judgment. The repo is a synthetic ecommerce scaffold, not an organically grown OSS project: Git has no commits, the entire project is untracked, there is no CONTRIBUTING/CHANGELOG issue history, and the style is very uniform. Treat the contribution modules as simulated maintainer practice.
+This curriculum turns NetShopifyLite into a training lab for a junior engineer growing toward mid-level and senior judgment. The repo is a synthetic ecommerce scaffold, not an organically grown OSS project: `main` is a single snapshot commit (`3ae906a`, "Initial commit: netshop snapshot"), there is no CONTRIBUTING/CHANGELOG or issue history, and the style is very uniform. Treat the contribution modules as simulated maintainer practice.
+
+> **Status note (2026-10-06).** These docs describe `main`. The remote also has a `gemini-copy` branch that changes `Checkout.cs`, `RefundOrder.cs`, `OrderModels.cs`, `InventoryModels.cs` and `AppDbContext.cs` and adds tests and an `astraupskill/` folder. None of that is on `main`, and none of the anchors below point at it. 28 of the 47 files in this tree are still one-line `TODO` stubs; the list is in [verification log](08-reference/verification-log.md#unfilled-stub-files). The files with real content are the ones linked from the tracks below.
 
 NetShopifyLite is a .NET 8 Web API plus React/Vite admin/storefront. The server wires middleware, API versioning, health checks, rate limiting, auth, telemetry, and controllers in [Program](../../src/NetShopifyLite.Api/Program.cs#L15-L111). Application use cases use MediatR and FluentValidation through [AddApplication](../../src/NetShopifyLite.Application/DependencyInjection.cs#L8-L17). Domain rules sit in entities such as [Order](../../src/NetShopifyLite.Domain/Sales/OrderModels.cs#L35-L183) and [InventoryLevel](../../src/NetShopifyLite.Domain/Inventory/InventoryModels.cs#L12-L69). Persistence is EF Core code-first in [AppDbContext](../../src/NetShopifyLite.Infrastructure/Persistence/AppDbContext.cs#L15-L161). The client uses React Query, zod, and route pages in [App](../../frontend/src/App.tsx#L16-L264).
 
@@ -26,7 +28,7 @@ The senior-mindset line: a junior asks "how do I make it work?", a mid-level eng
 
 ## Conventions
 
-- Anchors use `SymbolName(path#Lx-Ly)`. All anchors refer to the uncommitted working tree recorded in [verification log](08-reference/verification-log.md).
+- Anchors use `SymbolName(path#Lx-Ly)`. All anchors refer to `main` at `3ae906a`. They were written against the pre-commit working tree. On 2026-10-06 every anchor was re-checked against `3ae906a`: each file exists, each line range is in bounds, and each range starts at the symbol it names.
 - Code labeled `Illustrative: not from this repo` is invented for comparison or exercises.
 - Commands are either **verified** with output in the verification log or **inferred**.
 - Because this repo is synthetic, modules 06 and 07 simulate OSS contribution. The learner role-plays contributor; the docs role-play maintainer expectations.
